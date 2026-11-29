@@ -13,6 +13,7 @@ import { WeightMap } from "@/components/weight-map";
 import { DEFAULT_HOLDINGS, SEED_PRICES } from "@/lib/assets";
 import { buildRows, buildTotals, mergeHoldings } from "@/lib/portfolio";
 import type { Holding } from "@/lib/types";
+import { playPrivacyToggle } from "@/lib/ui-sound";
 
 const STORAGE_KEY = "my-tracker:holdings:v1";
 
@@ -88,13 +89,21 @@ export function PortfolioTracker() {
     setEditingId(null);
   }
 
+  function toggleHidden() {
+    setHidden((value) => {
+      const next = !value;
+      void playPrivacyToggle(next);
+      return next;
+    });
+  }
+
   return (
     <div className="min-h-dvh lg:h-dvh lg:overflow-hidden bg-background text-foreground">
       <div className="mx-auto flex h-full w-full max-w-[1180px] min-h-0 flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6">
         <header className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <h1 className="font-display text-3xl md:text-4xl tracking-tight">PORTFOLIO TRACKER</h1>
           <div className="flex flex-wrap gap-2">
-            <BrutalButton type="button" onClick={() => setHidden((value) => !value)}>
+            <BrutalButton type="button" onClick={toggleHidden}>
               {hidden ? "Show values" : "Hide values"}
             </BrutalButton>
             <BrutalButton type="button" variant="pink" onClick={openAdd}>
