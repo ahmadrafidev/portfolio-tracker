@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5e34a;
+  --foreground: #111111;
+  --hot-pink: #ff62c8;
+  --gain: #3ee08a;
+  --loss: #ff4d4d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-hot-pink: var(--hot-pink);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-archivo-black);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.brutal {
+  border: 3px solid #111;
+  box-shadow: 5px 5px 0 0 #111;
+}
+
+.brutal:is(button, [role="button"]):not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 0 #111;
+}
+
+.brutal-input {
+  width: 100%;
+  border: 3px solid #111;
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  outline: none;
+}
+
+.brutal-input:focus {
+  background: #fffdf3;
+}
+
+.treemap-tile {
+  container-type: size;
+}
+
+.tile-symbol {
+  font-size: clamp(0.75rem, min(32cqh, 20cqw), 1.5rem);
+}
+
+.tile-weight {
+  font-size: clamp(0.62rem, min(20cqh, 14cqw), 0.875rem);
 }
